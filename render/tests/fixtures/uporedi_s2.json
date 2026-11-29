@@ -1,0 +1,27 @@
+{
+  "pill": "Uporedi",
+  "name_a": "Galaxy S27",
+  "name_b": "iPhone 18",
+  "rows": [
+    {
+      "label": "Ekran",
+      "a": "6,7\" OLED",
+      "b": "6,3\" OLED"
+    },
+    {
+      "label": "Baterija",
+      "a": "5.000 mAh",
+      "b": "4.100 mAh"
+    },
+    {
+      "label": "Punjenje",
+      "a": "45 W",
+      "b": "30 W"
+    },
+    {
+      "label": "Cena u Srbiji",
+      "a": "1.199 €",
+      "b": "1.249 €"
+    }
+  ]
+}

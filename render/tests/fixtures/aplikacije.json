@@ -1,0 +1,21 @@
+{
+  "pill": "Android",
+  "title": "*5 aplikacija* nedelje",
+  "apps": [
+    {
+      "name": "Obsidian"
+    },
+    {
+      "name": "Fotografije"
+    },
+    {
+      "name": "Kalkulator"
+    },
+    {
+      "name": "Mape"
+    },
+    {
+      "name": "Skener"
+    }
+  ]
+}

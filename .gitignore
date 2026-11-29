@@ -1,0 +1,7 @@
+out/
+.superpowers/
+__pycache__/
+*.pyc
+render/templates/fonts/*
+!render/templates/fonts/README.txt
+.pytest_cache/
