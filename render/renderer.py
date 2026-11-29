@@ -183,13 +183,17 @@ def _is_url(v):
     return isinstance(v, str) and urllib.parse.urlparse(v).scheme in ("http", "https")
 
 
-def render(template_id, fields, photo_url=None, photo2_url=None, fmt="png"):
+def render(template_id, fields, photo_url=None, photo2_url=None, fmt="png", photo_fit=None, photo2_fit=None):
     if not isinstance(template_id, str) or template_id not in TEMPLATES:
         raise ValueError(f"nepoznat sablon: {template_id!r}")
     if fmt not in FORMATS:
         raise ValueError(f"nepoznat format: {fmt!r}")
     fields = fields if isinstance(fields, dict) else {}
     data = {k: v for k, v in fields.items() if not k.startswith("photo")}
+    # contain: ceo uređaj u okviru, bez sečenja (podrazumevano); cover: scena koja popunjava okvir
+    for key, fit in (("photo_fit", photo_fit), ("photo2_fit", photo2_fit)):
+        if fit in ("contain", "cover"):
+            data[key] = fit
     photo_ok = True
     urls = {}
     for k, v in fields.items():

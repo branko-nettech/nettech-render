@@ -1,6 +1,6 @@
 """HTTP servis za iscrtavanje (samo stdlib). POST /render, GET /health.
 
-POST /render: {"template", "fields", "photo_url"?, "photo2_url"?, "format"?: "png"|"jpeg"}.
+POST /render: {"template", "fields", "photo_url"?, "photo2_url"?, "photo_fit"?, "photo2_fit"?: "contain"|"cover", "format"?: "png"|"jpeg"}.
 """
 import json
 import os
@@ -57,7 +57,8 @@ class Handler(BaseHTTPRequestHandler):
         if errs:
             return self._json(422, {"errors": errs})
         try:
-            r = renderer.render(tid, fields, photo_url, photo2_url, fmt=fmt)
+            r = renderer.render(tid, fields, photo_url, photo2_url, fmt=fmt,
+                                photo_fit=body.get("photo_fit"), photo2_fit=body.get("photo2_fit"))
         except Exception as e:  # noqa: BLE001
             return self._json(500, {"error": f"render nije uspeo: {e}"})
         self.send_response(200)

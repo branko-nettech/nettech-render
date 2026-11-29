@@ -51,7 +51,8 @@ function slot(s,data){
   const key=s.getAttribute('data-photo')||'photo';
   s.innerHTML='';
   const url=data[key];
-  if(url){const im=document.createElement('img');im.alt='';im.setAttribute('data-slotimg','');im.src=url;s.appendChild(im);return 'photo'}
+  if(url){const im=document.createElement('img');im.alt='';im.setAttribute('data-slotimg','');im.src=url;
+    const fit=data[key+'_fit']==='cover'?'cover':'contain';im.style.objectFit=fit;s.appendChild(im);return 'photo'}
   if(typeof data.illustration==='string'&&Object.hasOwn(DEV,data.illustration)&&!s.hasAttribute('data-noill')){s.innerHTML=DEV[data.illustration];return 'ill'}
   return 'none';
 }
