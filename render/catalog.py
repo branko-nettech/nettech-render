@@ -43,7 +43,7 @@ def _list(max_items, max_chars=None, item_fields=None, required=True):
 TEMPLATES = {
     "udarna_s1": {"size": FEED, "photo": "required", "fields": {
         "pill": _t(20), "title": _t(64)}},
-    "udarna_kraj": {"size": FEED, "photo": "none", "fields": {
+    "udarna_kraj": {"size": FEED, "photo": "required", "fields": {
         "title": _t(53), "cta": _t(24, False)}},
     "brojka": {"size": FEED, "photo": "none", "fields": {
         "pill": _t(20), "number": _t(5), "title": _t(88), "cta": _t(24, False)}},
